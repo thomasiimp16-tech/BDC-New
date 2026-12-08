@@ -1,0 +1,1628 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Stemas Avalon | Fahpathan Tweaker</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg: #030303;
+            --bg2: #080808;
+            --card: #0c0c0c;
+            --card-hover: #111111;
+            --border: #1a1a1a;
+            --border-light: #2a2a2a;
+            --text: #f0f0f0;
+            --text-dim: #9a9a9a;
+            --text-muted: #555555;
+            --white: #ffffff;
+            --accent: #e8e8e8;
+            --glow: rgba(255,255,255,0.08);
+            --success: #4ade80;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            font-family: 'Inter', system-ui, -apple-system, sans-serif;
+            background: var(--bg);
+            color: var(--text);
+            min-height: 100vh;
+            line-height: 1.5;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        /* Ambient background */
+        body::before {
+            content: '';
+            position: fixed;
+            inset: 0;
+            background:
+                radial-gradient(ellipse 70% 50% at 50% -15%, rgba(255,255,255,0.045), transparent 60%),
+                radial-gradient(ellipse 50% 40% at 90% 90%, rgba(255,255,255,0.02), transparent);
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        .container {
+            position: relative;
+            z-index: 1;
+            max-width: 920px;
+            margin: 0 auto;
+            padding: 2rem 1.25rem 6rem;
+        }
+
+        /* ===== HEADER ===== */
+        header {
+            text-align: center;
+            margin-bottom: 2rem;
+        }
+
+        .logo-wrap {
+            display: inline-flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 1.1rem;
+        }
+
+        .logo-badge {
+            width: 112px;
+            height: 112px;
+            background: linear-gradient(145deg, #1a1a1a, #0d0d0d);
+            border: 1px solid rgba(255,255,255,0.12);
+            border-radius: 28px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            overflow: hidden;
+            box-shadow:
+                0 0 0 1px rgba(255,255,255,0.05),
+                0 16px 48px rgba(0,0,0,0.6),
+                inset 0 1px 0 rgba(255,255,255,0.08);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .logo-badge::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(135deg, rgba(255,255,255,0.08) 0%, transparent 50%);
+            pointer-events: none;
+        }
+
+        .logo-badge:hover {
+            transform: translateY(-3px) scale(1.04);
+            box-shadow:
+                0 0 0 1px rgba(255,255,255,0.18),
+                0 20px 56px rgba(0,0,0,0.7),
+                0 0 60px rgba(255,255,255,0.06);
+        }
+
+        .logo-inner {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 1.55rem;
+            font-weight: 600;
+            color: var(--white);
+            letter-spacing: -1.5px;
+            position: relative;
+            z-index: 1;
+        }
+
+        .logo-img {
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+            padding: 10px;
+            position: relative;
+            z-index: 1;
+        }
+
+        h1 {
+            font-size: 2.15rem;
+            font-weight: 800;
+            letter-spacing: -1.6px;
+            color: var(--white);
+            line-height: 1.1;
+        }
+
+        .tagline {
+            margin-top: 0.4rem;
+            font-size: 0.88rem;
+            color: var(--text-dim);
+            font-weight: 400;
+        }
+
+        .tagline span {
+            color: var(--text-muted);
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.76rem;
+            letter-spacing: 0.3px;
+        }
+
+        /* ===== SYSTEM SPECS ===== */
+        .specs-card {
+            background: linear-gradient(160deg, #0f0f0f 0%, #0a0a0a 100%);
+            border: 1px solid var(--border);
+            border-radius: 16px;
+            padding: 1.2rem 1.4rem;
+            margin-bottom: 1.5rem;
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 1rem;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .specs-card::before {
+            content: '';
+            position: absolute;
+            top: 0; left: 0; right: 0;
+            height: 1px;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.15), transparent);
+        }
+
+        .spec-item {
+            text-align: center;
+            padding: 0.4rem 0;
+        }
+
+        .spec-label {
+            font-size: 0.68rem;
+            color: var(--text-muted);
+            text-transform: uppercase;
+            letter-spacing: 0.8px;
+            margin-bottom: 0.35rem;
+            font-weight: 500;
+        }
+
+        .spec-value {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.95rem;
+            font-weight: 500;
+            color: var(--white);
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        .spec-value.small {
+            font-size: 0.78rem;
+        }
+
+        /* ===== WARNING ===== */
+        .warning {
+            display: flex;
+            gap: 1rem;
+            align-items: flex-start;
+            background: linear-gradient(135deg, #111 0%, #0c0c0c 100%);
+            border: 1px solid var(--border);
+            border-radius: 14px;
+            padding: 1.1rem 1.3rem;
+            margin-bottom: 1.75rem;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .warning::before {
+            content: '';
+            position: absolute;
+            left: 0; top: 0; bottom: 0;
+            width: 3px;
+            background: linear-gradient(180deg, #fff, #666);
+        }
+
+        .warning-icon {
+            font-size: 1.2rem;
+            flex-shrink: 0;
+            margin-top: 1px;
+        }
+
+        .warning strong {
+            display: block;
+            font-size: 0.88rem;
+            font-weight: 600;
+            margin-bottom: 0.2rem;
+            color: var(--white);
+        }
+
+        .warning p {
+            font-size: 0.8rem;
+            color: var(--text-dim);
+            line-height: 1.55;
+        }
+
+        /* ===== SECTIONS ===== */
+        .section {
+            background: var(--card);
+            border: 1px solid var(--border);
+            border-radius: 16px;
+            margin-bottom: 0.85rem;
+            overflow: hidden;
+            transition: border-color 0.25s, background 0.25s, box-shadow 0.25s;
+        }
+
+        .section:hover {
+            border-color: var(--border-light);
+            background: var(--card-hover);
+            box-shadow: 0 4px 24px rgba(0,0,0,0.3);
+        }
+
+        .section-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 1.1rem 1.35rem;
+            cursor: pointer;
+            user-select: none;
+            gap: 1rem;
+        }
+
+        .section-left {
+            display: flex;
+            align-items: center;
+            gap: 0.9rem;
+        }
+
+        .num {
+            width: 30px;
+            height: 30px;
+            border-radius: 8px;
+            background: var(--white);
+            color: #000;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.75rem;
+            font-weight: 700;
+            font-family: 'JetBrains Mono', monospace;
+            flex-shrink: 0;
+        }
+
+        .section-title {
+            font-weight: 600;
+            font-size: 0.98rem;
+            letter-spacing: -0.2px;
+        }
+
+        .section-right {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .select-all-label {
+            display: flex;
+            align-items: center;
+            gap: 0.45rem;
+            font-size: 0.75rem;
+            color: var(--text-muted);
+            cursor: pointer;
+            transition: color 0.15s;
+        }
+
+        .select-all-label:hover { color: var(--text-dim); }
+
+        .chevron {
+            width: 17px;
+            height: 17px;
+            color: var(--text-muted);
+            transition: transform 0.25s ease, color 0.15s;
+        }
+
+        .section.open .chevron {
+            transform: rotate(180deg);
+            color: var(--text);
+        }
+
+        .section-body {
+            display: none;
+            padding: 0 1.35rem 1.1rem;
+            border-top: 1px solid transparent;
+        }
+
+        .section.open .section-body {
+            display: block;
+            border-top-color: var(--border);
+            padding-top: 0.3rem;
+        }
+
+        /* ===== TWEAKS ===== */
+        .tweak {
+            display: flex;
+            align-items: flex-start;
+            gap: 0.85rem;
+            padding: 0.9rem 0.5rem;
+            border-radius: 10px;
+            margin: 0 -0.35rem;
+            transition: background 0.15s;
+            cursor: pointer;
+            user-select: none;
+        }
+
+        .tweak:hover { background: rgba(255,255,255,0.03); }
+        .tweak:active { background: rgba(255,255,255,0.05); }
+        .tweak + .tweak { border-top: 1px solid rgba(255,255,255,0.04); }
+
+        .tweak label { flex: 1; cursor: pointer; }
+
+        .tweak-name {
+            font-weight: 500;
+            font-size: 0.9rem;
+            margin-bottom: 0.18rem;
+            letter-spacing: -0.1px;
+        }
+
+        .tweak-desc {
+            font-size: 0.75rem;
+            color: var(--text-muted);
+            font-family: 'JetBrains Mono', monospace;
+            line-height: 1.45;
+        }
+
+        /* ===== CHECKBOX ===== */
+        .checkbox {
+            position: relative;
+            width: 21px;
+            height: 21px;
+            flex-shrink: 0;
+            margin-top: 1px;
+            cursor: pointer;
+        }
+
+        .checkbox input {
+            position: absolute;
+            opacity: 0;
+            width: 100%;
+            height: 100%;
+            margin: 0;
+            cursor: pointer;
+            z-index: 2;
+        }
+
+        .checkmark {
+            position: absolute;
+            inset: 0;
+            background: #141414;
+            border: 1.5px solid #3a3a3a;
+            border-radius: 6px;
+            transition: all 0.18s cubic-bezier(0.4, 0, 0.2, 1);
+            pointer-events: none;
+            z-index: 1;
+        }
+
+        .checkbox:hover .checkmark {
+            border-color: #555;
+            background: #1a1a1a;
+        }
+
+        .checkbox input:checked + .checkmark {
+            background: var(--white);
+            border-color: var(--white);
+            box-shadow: 0 0 12px rgba(255,255,255,0.25);
+        }
+
+        .checkmark::after {
+            content: '';
+            position: absolute;
+            display: none;
+            left: 6.5px;
+            top: 2.5px;
+            width: 5px;
+            height: 9px;
+            border: solid #000;
+            border-width: 0 2.1px 2.1px 0;
+            transform: rotate(45deg);
+        }
+
+        .checkbox input:checked + .checkmark::after { display: block; }
+
+        /* ===== ACTION BAR ===== */
+        .action-bar {
+            position: sticky;
+            bottom: 1.1rem;
+            background: rgba(8, 8, 8, 0.94);
+            backdrop-filter: blur(24px) saturate(1.3);
+            -webkit-backdrop-filter: blur(24px) saturate(1.3);
+            border: 1px solid var(--border-light);
+            border-radius: 18px;
+            padding: 0.95rem 1.3rem;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.9rem;
+            align-items: center;
+            justify-content: space-between;
+            box-shadow:
+                0 8px 40px rgba(0,0,0,0.55),
+                0 0 0 1px rgba(255,255,255,0.03) inset;
+            margin-top: 1.6rem;
+        }
+
+        .count-wrap {
+            display: flex;
+            align-items: baseline;
+            gap: 0.35rem;
+        }
+
+        .count-label {
+            font-size: 0.8rem;
+            color: var(--text-muted);
+        }
+
+        .count-num {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 1.2rem;
+            font-weight: 500;
+            color: var(--white);
+        }
+
+        .btn-group {
+            display: flex;
+            gap: 0.5rem;
+            flex-wrap: wrap;
+        }
+
+        button {
+            border: none;
+            border-radius: 11px;
+            padding: 0.7rem 1.15rem;
+            font-family: 'Inter', sans-serif;
+            font-weight: 600;
+            font-size: 0.85rem;
+            cursor: pointer;
+            transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+            display: inline-flex;
+            align-items: center;
+            gap: 0.4rem;
+            letter-spacing: -0.2px;
+        }
+
+        .btn-ghost {
+            background: transparent;
+            color: var(--text-dim);
+            border: 1px solid var(--border);
+        }
+
+        .btn-ghost:hover {
+            background: rgba(255,255,255,0.05);
+            color: var(--text);
+            border-color: var(--border-light);
+        }
+
+        .btn-primary {
+            background: var(--white);
+            color: #000;
+            box-shadow: 0 2px 14px rgba(255,255,255,0.12);
+        }
+
+        .btn-primary:hover {
+            background: #eaeaea;
+            transform: translateY(-1px);
+            box-shadow: 0 5px 22px rgba(255,255,255,0.18);
+        }
+
+        .btn-primary:active { transform: translateY(0); }
+
+        /* ===== MODAL ===== */
+        .modal-overlay {
+            position: fixed;
+            inset: 0;
+            background: rgba(0,0,0,0.82);
+            backdrop-filter: blur(10px);
+            display: none;
+            align-items: center;
+            justify-content: center;
+            z-index: 100;
+            padding: 1.25rem;
+            opacity: 0;
+            transition: opacity 0.25s ease;
+        }
+
+        .modal-overlay.show {
+            display: flex;
+            opacity: 1;
+        }
+
+        .modal {
+            background: #0d0d0d;
+            border: 1px solid var(--border-light);
+            border-radius: 20px;
+            max-width: 440px;
+            width: 100%;
+            padding: 1.9rem;
+            box-shadow: 0 28px 80px rgba(0,0,0,0.65);
+            transform: translateY(14px);
+            transition: transform 0.3s ease;
+        }
+
+        .modal-overlay.show .modal { transform: translateY(0); }
+
+        .modal-icon {
+            width: 48px;
+            height: 48px;
+            background: var(--white);
+            border-radius: 14px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.35rem;
+            margin-bottom: 1.2rem;
+            color: #000;
+        }
+
+        .modal h2 {
+            font-size: 1.22rem;
+            font-weight: 700;
+            letter-spacing: -0.4px;
+            margin-bottom: 0.4rem;
+        }
+
+        .modal > p {
+            color: var(--text-dim);
+            font-size: 0.88rem;
+            margin-bottom: 1.25rem;
+        }
+
+        .steps {
+            background: #080808;
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 1rem 1.2rem;
+            margin-bottom: 1.2rem;
+        }
+
+        .steps ol {
+            padding-left: 1.15rem;
+            font-size: 0.85rem;
+            color: var(--text-dim);
+        }
+
+        .steps li {
+            margin-bottom: 0.4rem;
+            padding-left: 0.2rem;
+        }
+
+        .steps li:last-child { margin-bottom: 0; }
+        .steps strong { color: var(--white); font-weight: 600; }
+
+        .modal-note {
+            font-size: 0.78rem;
+            color: var(--text-muted);
+            margin-bottom: 1.4rem;
+        }
+
+        .modal-actions {
+            display: flex;
+            justify-content: flex-end;
+        }
+
+        /* ===== FOOTER ===== */
+        footer {
+            text-align: center;
+            margin-top: 2.8rem;
+            font-size: 0.72rem;
+            color: var(--text-muted);
+            letter-spacing: 0.4px;
+        }
+
+        footer span {
+            font-family: 'JetBrains Mono', monospace;
+            color: #3a3a3a;
+        }
+
+        /* ===== RESPONSIVE ===== */
+        @media (max-width: 700px) {
+            .specs-card {
+                grid-template-columns: repeat(2, 1fr);
+                gap: 0.9rem;
+            }
+        }
+
+        @media (max-width: 600px) {
+            h1 { font-size: 1.7rem; }
+            .action-bar {
+                flex-direction: column;
+                align-items: stretch;
+                gap: 0.8rem;
+            }
+            .btn-group { justify-content: stretch; }
+            .btn-group button {
+                flex: 1;
+                justify-content: center;
+            }
+            .section-header { padding: 1rem 1.1rem; }
+            .section-body {
+                padding-left: 1.1rem;
+                padding-right: 1.1rem;
+            }
+        }
+
+        @media (max-width: 420px) {
+            .specs-card {
+                grid-template-columns: 1fr 1fr;
+            }
+            .spec-value { font-size: 0.85rem; }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <div class="logo-wrap">
+                <div class="logo-badge">
+                    <img class="logo-img" src="data:image/png;base64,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" alt="Stemas Avalon">
+                </div>
+                <div>
+                    <h1>Stemas Avalon</h1>
+                    <p class="tagline">Fahpathan Tweaker <span>// REGISTRY OPTIMIZER</span></p>
+                </div>
+            </div>
+        </header>
+
+        <!-- System Specs -->
+        <div class="specs-card" id="specs">
+            <div class="spec-item">
+                <div class="spec-label">CPU</div>
+                <div class="spec-value" id="spec-cpu">—</div>
+            </div>
+            <div class="spec-item">
+                <div class="spec-label">RAM</div>
+                <div class="spec-value" id="spec-ram">—</div>
+            </div>
+            <div class="spec-item">
+                <div class="spec-label">GPU</div>
+                <div class="spec-value small" id="spec-gpu">—</div>
+            </div>
+            <div class="spec-item">
+                <div class="spec-label">Platform</div>
+                <div class="spec-value small" id="spec-os">—</div>
+            </div>
+        </div>
+
+        <div class="warning">
+            <div class="warning-icon">⚠</div>
+            <div>
+                <strong>คำเตือนสำคัญ</strong>
+                <p>การแก้ Registry มีความเสี่ยง แนะนำให้สร้าง System Restore Point ก่อนใช้งานเสมอ<br>
+                ต้องรันไฟล์ .reg ด้วยสิทธิ์ Administrator และ Restart เครื่องหลังใช้งาน</p>
+            </div>
+        </div>
+
+        <!-- 01 Mouse + Keyboard -->
+        <div class="section open" data-section="mouse">
+            <div class="section-header" onclick="toggleSection(this)">
+                <div class="section-left">
+                    <span class="num">01</span>
+                    <span class="section-title">Mouse + Keyboard</span>
+                </div>
+                <div class="section-right">
+                    <label class="select-all-label" onclick="event.stopPropagation()">
+                        <div class="checkbox">
+                            <input type="checkbox" id="check-all-mouse" onchange="toggleGroup('mouse', this.checked)">
+                            <span class="checkmark"></span>
+                        </div>
+                        ทั้งหมด
+                    </label>
+                    <svg class="chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"></polyline></svg>
+                </div>
+            </div>
+            <div class="section-body">
+                <div class="tweak">
+                    <div class="checkbox">
+                        <input type="checkbox" class="tweak-check" data-group="mouse" data-key="queue" checked>
+                        <span class="checkmark"></span>
+                    </div>
+                    <label>
+                        <div class="tweak-name">Data Queue Size</div>
+                        <div class="tweak-desc">MouseDataQueueSize + KeyboardDataQueueSize → 0x14</div>
+                    </label>
+                </div>
+                <div class="tweak">
+                    <div class="checkbox">
+                        <input type="checkbox" class="tweak-check" data-group="mouse" data-key="accel" checked>
+                        <span class="checkmark"></span>
+                    </div>
+                    <label>
+                        <div class="tweak-name">Disable Acceleration</div>
+                        <div class="tweak-desc">Speed=0 · Threshold=0 · Sensitivity=10 · Hover=10 · DClick=180</div>
+                    </label>
+                </div>
+                <div class="tweak">
+                    <div class="checkbox">
+                        <input type="checkbox" class="tweak-check" data-group="mouse" data-key="smooth" checked>
+                        <span class="checkmark"></span>
+                    </div>
+                    <label>
+                        <div class="tweak-name">Smooth Curve Off</div>
+                        <div class="tweak-desc">SmoothMouseX/YCurve → zeroed (raw input)</div>
+                    </label>
+                </div>
+                <div class="tweak">
+                    <div class="checkbox">
+                        <input type="checkbox" class="tweak-check" data-group="mouse" data-key="keyboard" checked>
+                        <span class="checkmark"></span>
+                    </div>
+                    <label>
+                        <div class="tweak-name">Keyboard Max Response</div>
+                        <div class="tweak-desc">KeyboardDelay=0 · KeyboardSpeed=31</div>
+                    </label>
+                </div>
+                <div class="tweak">
+                    <div class="checkbox">
+                        <input type="checkbox" class="tweak-check" data-group="mouse" data-key="kbresp" checked>
+                        <span class="checkmark"></span>
+                    </div>
+                    <label>
+                        <div class="tweak-name">Keyboard Response (Filter Keys)</div>
+                        <div class="tweak-desc">Flags=59 · AutoRepeatDelay=200 · Rate=15 · Bounce=0</div>
+                    </label>
+                </div>
+            </div>
+        </div>
+
+        <!-- 02 Network -->
+        <div class="section open" data-section="network">
+            <div class="section-header" onclick="toggleSection(this)">
+                <div class="section-left">
+                    <span class="num">02</span>
+                    <span class="section-title">Network Extreme</span>
+                </div>
+                <div class="section-right">
+                    <label class="select-all-label" onclick="event.stopPropagation()">
+                        <div class="checkbox">
+                            <input type="checkbox" id="check-all-network" onchange="toggleGroup('network', this.checked)">
+                            <span class="checkmark"></span>
+                        </div>
+                        ทั้งหมด
+                    </label>
+                    <svg class="chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"></polyline></svg>
+                </div>
+            </div>
+            <div class="section-body">
+                <div class="tweak">
+                    <div class="checkbox">
+                        <input type="checkbox" class="tweak-check" data-group="network" data-key="throttle" checked>
+                        <span class="checkmark"></span>
+                    </div>
+                    <label>
+                        <div class="tweak-name">Disable Network Throttling</div>
+                        <div class="tweak-desc">ThrottlingIndex=ffffffff · Responsiveness=0 · NoLazyMode · AlwaysOn</div>
+                    </label>
+                </div>
+                <div class="tweak">
+                    <div class="checkbox">
+                        <input type="checkbox" class="tweak-check" data-group="network" data-key="games" checked>
+                        <span class="checkmark"></span>
+                    </div>
+                    <label>
+                        <div class="tweak-name">Games Profile Priority</div>
+                        <div class="tweak-desc">GPU=8 · Priority=6 · Scheduling/SFIO=High · Latency Sensitive</div>
+                    </label>
+                </div>
+                <div class="tweak">
+                    <div class="checkbox">
+                        <input type="checkbox" class="tweak-check" data-group="network" data-key="tcp_params" checked>
+                        <span class="checkmark"></span>
+                    </div>
+                    <label>
+                        <div class="tweak-name">TCP/IP Parameters</div>
+                        <div class="tweak-desc">TcpNoDelay · TcpAckFrequency=1 · SackOpts=0 · TTL=64 · MaxUserPort=65534 · Window=65535</div>
+                    </label>
+                </div>
+                <div class="tweak">
+                    <div class="checkbox">
+                        <input type="checkbox" class="tweak-check" data-group="network" data-key="tcp_priority" checked>
+                        <span class="checkmark"></span>
+                    </div>
+                    <label>
+                        <div class="tweak-name">Service Provider Priority</div>
+                        <div class="tweak-desc">Dns=6 · Local=4 · Netbt=7 · Host=5</div>
+                    </label>
+                </div>
+                <div class="tweak">
+                    <div class="checkbox">
+                        <input type="checkbox" class="tweak-check" data-group="network" data-key="dns_cache" checked>
+                        <span class="checkmark"></span>
+                    </div>
+                    <label>
+                        <div class="tweak-name">DNS + NetBT</div>
+                        <div class="tweak-desc">EnableMulticast=0 · MaxCacheTtl=86400 · NegativeTtl=0 · EnableLMHOSTS=0</div>
+                    </label>
+                </div>
+                <div class="tweak">
+                    <div class="checkbox">
+                        <input type="checkbox" class="tweak-check" data-group="network" data-key="nla_probe" checked>
+                        <span class="checkmark"></span>
+                    </div>
+                    <label>
+                        <div class="tweak-name">Disable NLA Active Probing</div>
+                        <div class="tweak-desc">EnableActiveProbing=0 · MaxActiveProbes=1 · NoActiveProbe=1 (2 paths)</div>
+                    </label>
+                </div>
+            </div>
+        </div>
+
+        <!-- 03 FiveM Priority -->
+        <div class="section open" data-section="priority">
+            <div class="section-header" onclick="toggleSection(this)">
+                <div class="section-left">
+                    <span class="num">03</span>
+                    <span class="section-title">FiveM Priority</span>
+                </div>
+                <div class="section-right">
+                    <label class="select-all-label" onclick="event.stopPropagation()">
+                        <div class="checkbox">
+                            <input type="checkbox" id="check-all-priority" onchange="toggleGroup('priority', this.checked)">
+                            <span class="checkmark"></span>
+                        </div>
+                        ทั้งหมด
+                    </label>
+                    <svg class="chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"></polyline></svg>
+                </div>
+            </div>
+            <div class="section-body">
+                <div class="tweak">
+                    <div class="checkbox">
+                        <input type="checkbox" class="tweak-check" data-group="priority" data-key="fivem_gta" checked>
+                        <span class="checkmark"></span>
+                    </div>
+                    <label>
+                        <div class="tweak-name">FiveM_GTAProcess.exe</div>
+                        <div class="tweak-desc">CpuPriorityClass=3 · IoPriority=3 · PagePriority=5</div>
+                    </label>
+                </div>
+                <div class="tweak">
+                    <div class="checkbox">
+                        <input type="checkbox" class="tweak-check" data-group="priority" data-key="fivem" checked>
+                        <span class="checkmark"></span>
+                    </div>
+                    <label>
+                        <div class="tweak-name">FiveM.exe</div>
+                        <div class="tweak-desc">CpuPriorityClass=3 · IoPriority=3 · PagePriority=5</div>
+                    </label>
+                </div>
+            </div>
+        </div>
+
+        <!-- 04 System Extreme -->
+        <div class="section open" data-section="system">
+            <div class="section-header" onclick="toggleSection(this)">
+                <div class="section-left">
+                    <span class="num">04</span>
+                    <span class="section-title">System Extreme</span>
+                </div>
+                <div class="section-right">
+                    <label class="select-all-label" onclick="event.stopPropagation()">
+                        <div class="checkbox">
+                            <input type="checkbox" id="check-all-system" onchange="toggleGroup('system', this.checked)">
+                            <span class="checkmark"></span>
+                        </div>
+                        ทั้งหมด
+                    </label>
+                    <svg class="chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"></polyline></svg>
+                </div>
+            </div>
+            <div class="section-body">
+                <div class="tweak">
+                    <div class="checkbox">
+                        <input type="checkbox" class="tweak-check" data-group="system" data-key="win32" checked>
+                        <span class="checkmark"></span>
+                    </div>
+                    <label>
+                        <div class="tweak-name">Win32PrioritySeparation</div>
+                        <div class="tweak-desc">Value → 0x2E / 46 (foreground priority boost)</div>
+                    </label>
+                </div>
+                <div class="tweak">
+                    <div class="checkbox">
+                        <input type="checkbox" class="tweak-check" data-group="system" data-key="memory" checked>
+                        <span class="checkmark"></span>
+                    </div>
+                    <label>
+                        <div class="tweak-name">Memory Management</div>
+                        <div class="tweak-desc">DisablePagingExecutive · LargeSystemCache=0 · ClearPageFile=0</div>
+                    </label>
+                </div>
+                <div class="tweak">
+                    <div class="checkbox">
+                        <input type="checkbox" class="tweak-check" data-group="system" data-key="desktop" checked>
+                        <span class="checkmark"></span>
+                    </div>
+                    <label>
+                        <div class="tweak-name">Desktop Response</div>
+                        <div class="tweak-desc">MenuShowDelay=0 · ForegroundLock=0 · AutoEndTasks · Timeouts</div>
+                    </label>
+                </div>
+                <div class="tweak">
+                    <div class="checkbox">
+                        <input type="checkbox" class="tweak-check" data-group="system" data-key="power" checked>
+                        <span class="checkmark"></span>
+                    </div>
+                    <label>
+                        <div class="tweak-name">Power + Timer</div>
+                        <div class="tweak-desc">PowerThrottlingOff=1 · GlobalTimerResolutionRequests=1</div>
+                    </label>
+                </div>
+                <div class="tweak">
+                    <div class="checkbox">
+                        <input type="checkbox" class="tweak-check" data-group="system" data-key="gamedvr" checked>
+                        <span class="checkmark"></span>
+                    </div>
+                    <label>
+                        <div class="tweak-name">Disable Game DVR</div>
+                        <div class="tweak-desc">AppCaptureEnabled=0 · GameDVR_Enabled=0 · AllowGameDVR=0</div>
+                    </label>
+                </div>
+                <div class="tweak">
+                    <div class="checkbox">
+                        <input type="checkbox" class="tweak-check" data-group="system" data-key="visual" checked>
+                        <span class="checkmark"></span>
+                    </div>
+                    <label>
+                        <div class="tweak-name">Visual Effects</div>
+                        <div class="tweak-desc">VisualFXSetting=2 (best performance)</div>
+                    </label>
+                </div>
+                <div class="tweak">
+                    <div class="checkbox">
+                        <input type="checkbox" class="tweak-check" data-group="system" data-key="mmcss" checked>
+                        <span class="checkmark"></span>
+                    </div>
+                    <label>
+                        <div class="tweak-name">MMCSS Service</div>
+                        <div class="tweak-desc">Start=2 (Automatic)</div>
+                    </label>
+                </div>
+                <div class="tweak">
+                    <div class="checkbox">
+                        <input type="checkbox" class="tweak-check" data-group="system" data-key="gpu" checked>
+                        <span class="checkmark"></span>
+                    </div>
+                    <label>
+                        <div class="tweak-name">GPU Scheduling</div>
+                        <div class="tweak-desc">HwSchMode=2 (HAGS) · VRROptimize=0 · SwapEffectUpgrade=1</div>
+                    </label>
+                </div>
+                <div class="tweak">
+                    <div class="checkbox">
+                        <input type="checkbox" class="tweak-check" data-group="system" data-key="power_adv" checked>
+                        <span class="checkmark"></span>
+                    </div>
+                    <label>
+                        <div class="tweak-name">Power Advanced</div>
+                        <div class="tweak-desc">CsEnabled=0 · CStatePolicy=0 · Hibernate off · HiberbootEnabled=0 · CoalescingTimer=0</div>
+                    </label>
+                </div>
+                <div class="tweak">
+                    <div class="checkbox">
+                        <input type="checkbox" class="tweak-check" data-group="system" data-key="usb" checked>
+                        <span class="checkmark"></span>
+                    </div>
+                    <label>
+                        <div class="tweak-name">USB Power</div>
+                        <div class="tweak-desc">DisableSelectiveSuspend=1 · EnhancedPowerManagement=0</div>
+                    </label>
+                </div>
+                <div class="tweak">
+                    <div class="checkbox">
+                        <input type="checkbox" class="tweak-check" data-group="system" data-key="gamedvr_ext" checked>
+                        <span class="checkmark"></span>
+                    </div>
+                    <label>
+                        <div class="tweak-name">Game DVR Extended</div>
+                        <div class="tweak-desc">GameConfigStore · FSEBehaviorMode=2 · HKLM AppCaptureEnabled=0</div>
+                    </label>
+                </div>
+                <div class="tweak">
+                    <div class="checkbox">
+                        <input type="checkbox" class="tweak-check" data-group="system" data-key="desktop_ext" checked>
+                        <span class="checkmark"></span>
+                    </div>
+                    <label>
+                        <div class="tweak-name">Desktop (HKLM)</div>
+                        <div class="tweak-desc">Control\Desktop · MenuShowDelay=0 · ForegroundLockTimeout=0</div>
+                    </label>
+                </div>
+                <div class="tweak">
+                    <div class="checkbox">
+                        <input type="checkbox" class="tweak-check" data-group="system" data-key="privacy" checked>
+                        <span class="checkmark"></span>
+                    </div>
+                    <label>
+                        <div class="tweak-name">Background Apps + Telemetry</div>
+                        <div class="tweak-desc">LetAppsRunInBackground=2 · AllowTelemetry=0</div>
+                    </label>
+                </div>
+            </div>
+        </div>
+
+        <!-- 05 QoS -->
+        <div class="section open" data-section="qos">
+            <div class="section-header" onclick="toggleSection(this)">
+                <div class="section-left">
+                    <span class="num">05</span>
+                    <span class="section-title">QoS Policy (FiveM + Network)</span>
+                </div>
+                <div class="section-right">
+                    <label class="select-all-label" onclick="event.stopPropagation()">
+                        <div class="checkbox">
+                            <input type="checkbox" id="check-all-qos" onchange="toggleGroup('qos', this.checked)">
+                            <span class="checkmark"></span>
+                        </div>
+                        ทั้งหมด
+                    </label>
+                    <svg class="chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"></polyline></svg>
+                </div>
+            </div>
+            <div class="section-body">
+                <div class="tweak">
+                    <div class="checkbox">
+                        <input type="checkbox" class="tweak-check" data-group="qos" data-key="qos" checked>
+                        <span class="checkmark"></span>
+                    </div>
+                    <label>
+                        <div class="tweak-name">QoS Priority for FiveM_b3258_GTAProcess.exe</div>
+                        <div class="tweak-desc">DSCP 46/40/30/3 · UDP · Throttle Rate · Application Priority</div>
+                    </label>
+                </div>
+                <div class="tweak">
+                    <div class="checkbox">
+                        <input type="checkbox" class="tweak-check" data-group="qos" data-key="qos_psched" checked>
+                        <span class="checkmark"></span>
+                    </div>
+                    <label>
+                        <div class="tweak-name">QoS Packet Scheduler</div>
+                        <div class="tweak-desc">Psched\NonBestEffortLimit=0 · No bandwidth reservation</div>
+                    </label>
+                </div>
+                <div class="tweak">
+                    <div class="checkbox">
+                        <input type="checkbox" class="tweak-check" data-group="qos" data-key="qos_appprio" checked>
+                        <span class="checkmark"></span>
+                    </div>
+                    <label>
+                        <div class="tweak-name">QoS Application Priority</div>
+                        <div class="tweak-desc">Policies\QoS\Application Priority=1 · Highest app priority</div>
+                    </label>
+                </div>
+                <div class="tweak">
+                    <div class="checkbox">
+                        <input type="checkbox" class="tweak-check" data-group="qos" data-key="qos_nla" checked>
+                        <span class="checkmark"></span>
+                    </div>
+                    <label>
+                        <div class="tweak-name">TCP QoS NLA</div>
+                        <div class="tweak-desc">Tcpip\QoS\Do not use NLA="1" · Bypass Network Location Awareness</div>
+                    </label>
+                </div>
+            </div>
+        </div>
+
+        <!-- 06 Power Plan -->
+        <div class="section open" data-section="powerplan">
+            <div class="section-header" onclick="toggleSection(this)">
+                <div class="section-left">
+                    <span class="num">06</span>
+                    <span class="section-title">Power Plan</span>
+                </div>
+                <div class="section-right">
+                    <label class="select-all-label" onclick="event.stopPropagation()">
+                        <div class="checkbox">
+                            <input type="checkbox" id="check-all-powerplan" onchange="toggleGroup('powerplan', this.checked)">
+                            <span class="checkmark"></span>
+                        </div>
+                        ทั้งหมด
+                    </label>
+                    <svg class="chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"></polyline></svg>
+                </div>
+            </div>
+            <div class="section-body">
+                <div class="tweak">
+                    <div class="checkbox">
+                        <input type="checkbox" class="tweak-check" data-group="powerplan" data-key="powerplan" checked>
+                        <span class="checkmark"></span>
+                    </div>
+                    <label>
+                        <div class="tweak-name">Stemas Avalon Power Plan</div>
+                        <div class="tweak-desc">Ultimate Performance clone · Set active · Hibernate off (สร้างไฟล์ .bat แยก)</div>
+                    </label>
+                </div>
+            </div>
+        </div>
+
+        <!-- Action Bar -->
+        <div class="action-bar">
+            <div class="count-wrap">
+                <span class="count-label">เลือกแล้ว</span>
+                <span class="count-num" id="count">0</span>
+                <span class="count-label">รายการ</span>
+            </div>
+            <div class="btn-group">
+                <button class="btn-ghost" onclick="selectAll(true)">เลือกทั้งหมด</button>
+                <button class="btn-ghost" onclick="selectAll(false)">ล้าง</button>
+                <button class="btn-primary" onclick="generateReg()">
+                    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+                    สร้างไฟล์ .reg
+                </button>
+            </div>
+        </div>
+
+        <footer>
+            FAHPATHAN TWEAKER <span>·</span> USE WITH CAUTION
+        </footer>
+    </div>
+
+    <!-- Modal -->
+    <div class="modal-overlay" id="modal">
+        <div class="modal">
+            <div class="modal-icon">✓</div>
+            <h2>สร้างไฟล์สำเร็จ</h2>
+            <p>ไฟล์ <strong style="color:#fff" id="modal-files">Fahpathan_Tweaks.reg</strong> ถูกดาวน์โหลดแล้ว</p>
+            <div class="steps">
+                <ol>
+                    <li id="modal-reg-step">คลิกขวาที่ไฟล์ .reg → เลือก <strong>Merge</strong> แล้วกด <strong>Yes</strong></li>
+                    <li id="modal-bat-step" style="display:none">คลิกขวาที่ไฟล์ .bat → <strong>Run as administrator</strong></li>
+                    <li><strong>Restart</strong> เครื่องเพื่อให้มีผลเต็มที่</li>
+                </ol>
+            </div>
+            <p class="modal-note">แนะนำสร้าง System Restore Point ก่อน merge ทุกครั้ง</p>
+            <div class="modal-actions">
+                <button class="btn-primary" onclick="closeModal()">เข้าใจแล้ว</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // ===== SYSTEM SPECS DETECTION =====
+        function detectSpecs() {
+            // CPU cores
+            const cores = navigator.hardwareConcurrency || '?';
+            document.getElementById('spec-cpu').textContent = cores + ' Cores';
+
+            // RAM
+            if (navigator.deviceMemory) {
+                document.getElementById('spec-ram').textContent = navigator.deviceMemory + ' GB';
+            } else {
+                document.getElementById('spec-ram').textContent = 'N/A';
+            }
+
+            // GPU via WebGL
+            try {
+                const canvas = document.createElement('canvas');
+                const gl = canvas.getContext('webgl') || canvas.getContext('experimental-webgl');
+                if (gl) {
+                    const debugInfo = gl.getExtension('WEBGL_debug_renderer_info');
+                    if (debugInfo) {
+                        let renderer = gl.getParameter(debugInfo.UNMASKED_RENDERER_WEBGL);
+                        // Clean up the string
+                        renderer = renderer
+                            .replace(/ANGLE \(/i, '')
+                            .replace(/\)$/, '')
+                            .replace(/Direct3D11 vs.*/i, '')
+                            .replace(/OpenGL.*/i, '')
+                            .trim();
+                        // Shorten if too long
+                        if (renderer.length > 28) {
+                            renderer = renderer.substring(0, 26) + '…';
+                        }
+                        document.getElementById('spec-gpu').textContent = renderer || 'GPU Detected';
+                    } else {
+                        document.getElementById('spec-gpu').textContent = 'WebGL GPU';
+                    }
+                } else {
+                    document.getElementById('spec-gpu').textContent = 'N/A';
+                }
+            } catch (e) {
+                document.getElementById('spec-gpu').textContent = 'N/A';
+            }
+
+            // Platform
+            const ua = navigator.userAgent;
+            let os = 'Unknown';
+            if (ua.includes('Windows NT 10')) os = 'Windows 10/11';
+            else if (ua.includes('Windows')) os = 'Windows';
+            else if (ua.includes('Mac OS')) os = 'macOS';
+            else if (ua.includes('Linux')) os = 'Linux';
+            else if (ua.includes('Android')) os = 'Android';
+            document.getElementById('spec-os').textContent = os;
+        }
+
+        // ===== REG PARTS (same as original) =====
+        const regParts = {
+            queue: `[HKEY_LOCAL_MACHINE\\SYSTEM\\CurrentControlSet\\Services\\mouclass\\Parameters]
+"MouseDataQueueSize"=dword:00000014
+
+[HKEY_LOCAL_MACHINE\\SYSTEM\\CurrentControlSet\\Services\\kbdclass\\Parameters]
+"KeyboardDataQueueSize"=dword:00000014
+`,
+            accel: `[HKEY_CURRENT_USER\\Control Panel\\Mouse]
+"MouseSpeed"="0"
+"MouseThreshold1"="0"
+"MouseThreshold2"="0"
+"MouseSensitivity"="10"
+"MouseHoverTime"="10"
+"DoubleClickSpeed"="180"
+"MouseTrails"="0"
+`,
+            smooth: `[HKEY_CURRENT_USER\\Control Panel\\Mouse]
+"SmoothMouseXCurve"=hex:\\
+00,00,00,00,00,00,00,00,\\
+00,00,00,00,00,00,00,00,\\
+00,00,00,00,00,00,00,00,\\
+00,00,00,00,00,00,00,00,\\
+00,00,00,00,00,00,00,00,\\
+00,00,00,00,00,00,00,00,\\
+00,00,00,00,00,00,00,00,\\
+00,00,00,00,00,00,00,00
+"SmoothMouseYCurve"=hex:\\
+00,00,00,00,00,00,00,00,\\
+00,00,00,00,00,00,00,00,\\
+00,00,00,00,00,00,00,00,\\
+00,00,00,00,00,00,00,00,\\
+00,00,00,00,00,00,00,00,\\
+00,00,00,00,00,00,00,00,\\
+00,00,00,00,00,00,00,00,\\
+00,00,00,00,00,00,00,00
+`,
+            keyboard: `[HKEY_CURRENT_USER\\Control Panel\\Keyboard]
+"KeyboardDelay"="0"
+"KeyboardSpeed"="31"
+`,
+            throttle: `[HKEY_LOCAL_MACHINE\\SOFTWARE\\Microsoft\\Windows NT\\CurrentVersion\\Multimedia\\SystemProfile]
+"NetworkThrottlingIndex"=dword:ffffffff
+"SystemResponsiveness"=dword:00000000
+"NoLazyMode"=dword:00000001
+"AlwaysOn"=dword:00000001
+`,
+            games: `[HKEY_LOCAL_MACHINE\\SOFTWARE\\Microsoft\\Windows NT\\CurrentVersion\\Multimedia\\SystemProfile\\Tasks\\Games]
+"GPU Priority"=dword:00000008
+"Priority"=dword:00000006
+"Scheduling Category"="High"
+"SFIO Priority"="High"
+"Affinity"=dword:00000000
+"Background Only"="False"
+"Clock Rate"=dword:00002710
+"Latency Sensitive"="True"
+`,
+            fivem_gta: `[HKEY_LOCAL_MACHINE\\SOFTWARE\\Microsoft\\Windows NT\\CurrentVersion\\Image File Execution Options\\FiveM_GTAProcess.exe]
+[HKEY_LOCAL_MACHINE\\SOFTWARE\\Microsoft\\Windows NT\\CurrentVersion\\Image File Execution Options\\FiveM_GTAProcess.exe\\PerfOptions]
+"CpuPriorityClass"=dword:00000003
+"IoPriority"=dword:00000003
+"PagePriority"=dword:00000005
+`,
+            fivem: `[HKEY_LOCAL_MACHINE\\SOFTWARE\\Microsoft\\Windows NT\\CurrentVersion\\Image File Execution Options\\FiveM.exe]
+[HKEY_LOCAL_MACHINE\\SOFTWARE\\Microsoft\\Windows NT\\CurrentVersion\\Image File Execution Options\\FiveM.exe\\PerfOptions]
+"CpuPriorityClass"=dword:00000003
+"IoPriority"=dword:00000003
+"PagePriority"=dword:00000005
+`,
+            win32: `[HKEY_LOCAL_MACHINE\\SYSTEM\\CurrentControlSet\\Control\\PriorityControl]
+"Win32PrioritySeparation"=dword:0000002e
+`,
+            memory: `[HKEY_LOCAL_MACHINE\\SYSTEM\\CurrentControlSet\\Control\\Session Manager\\Memory Management]
+"DisablePagingExecutive"=dword:00000001
+"LargeSystemCache"=dword:00000000
+"SecondLevelDataCache"=dword:00000400
+"ClearPageFileAtShutdown"=dword:00000000
+"DisablePagingCombining"=dword:00000001
+`,
+            desktop: `[HKEY_CURRENT_USER\\Control Panel\\Desktop]
+"MenuShowDelay"="0"
+"ForegroundLockTimeout"=dword:00000000
+"AutoEndTasks"="1"
+"HungAppTimeout"="800"
+"WaitToKillAppTimeout"="1500"
+"LowLevelHooksTimeout"="800"
+"WaitToKillServiceTimeout"="1500"
+`,
+            power: `[HKEY_LOCAL_MACHINE\\SYSTEM\\CurrentControlSet\\Control\\Power\\PowerThrottling]
+"PowerThrottlingOff"=dword:00000001
+
+[HKEY_LOCAL_MACHINE\\SYSTEM\\CurrentControlSet\\Control\\Session Manager\\kernel]
+"GlobalTimerResolutionRequests"=dword:00000001
+`,
+            gamedvr: `[HKEY_CURRENT_USER\\Software\\Microsoft\\Windows\\CurrentVersion\\GameDVR]
+"AppCaptureEnabled"=dword:00000000
+"GameDVR_Enabled"=dword:00000000
+
+[HKEY_LOCAL_MACHINE\\SOFTWARE\\Policies\\Microsoft\\Windows\\GameDVR]
+"AllowGameDVR"=dword:00000000
+`,
+            visual: `[HKEY_CURRENT_USER\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\VisualEffects]
+"VisualFXSetting"=dword:00000002
+`,
+            qos: `[HKEY_LOCAL_MACHINE\\SOFTWARE\\Policies\\Microsoft\\Windows\\QoS]
+"Application Priority"=dword:00000001
+
+[HKEY_LOCAL_MACHINE\\SOFTWARE\\Policies\\Microsoft\\Windows\\QoS\\Fivem]
+"Version"="1.0"
+"Application Name"="FiveM_b3258_GTAProcess.exe"
+"Protocol"="UDP"
+"Local Port"="*"
+"Local IP"="*"
+"Local IP Prefix Length"="*"
+"Remote Port"="*"
+"Remote IP"="*"
+"Remote IP Prefix Length"="*"
+"DSCP Value"="46"
+"Throttle Rate"="-1"
+
+[HKEY_LOCAL_MACHINE\\SOFTWARE\\Policies\\Microsoft\\Windows\\QoS\\FiveM1]
+"Version"="1.0"
+"Application Name"="FiveM_b3258_GTAProcess.exe"
+"Protocol"="UDP"
+"Local Port"="*"
+"Local IP"="*"
+"Local IP Prefix Length"="*"
+"Remote Port"="*"
+"Remote IP"="*"
+"Remote IP Prefix Length"="*"
+"DSCP Value"="40"
+"Throttle Rate"="4000"
+
+[HKEY_LOCAL_MACHINE\\SOFTWARE\\Policies\\Microsoft\\Windows\\QoS\\FiveM2]
+"Version"="1.0"
+"Application Name"="FiveM_b3258_GTAProcess.exe"
+"Protocol"="UDP"
+"Local Port"="*"
+"Local IP"="*"
+"Local IP Prefix Length"="*"
+"Remote Port"="*"
+"Remote IP"="*"
+"Remote IP Prefix Length"="*"
+"DSCP Value"="30"
+"Throttle Rate"="3000"
+
+[HKEY_LOCAL_MACHINE\\SOFTWARE\\Policies\\Microsoft\\Windows\\QoS\\FiveM3]
+"Version"="1.0"
+"Application Name"="FiveM_b3258_GTAProcess.exe"
+"Protocol"="UDP"
+"Local Port"="*"
+"Local IP"="*"
+"Local IP Prefix Length"="*"
+"Remote Port"="*"
+"Remote IP"="*"
+"Remote IP Prefix Length"="*"
+"DSCP Value"="3"
+"Throttle Rate"="30"
+`,
+            qos_psched: `[HKEY_LOCAL_MACHINE\\SOFTWARE\\Policies\\Microsoft\\Windows\\Psched]
+"NonBestEffortLimit"=dword:00000000
+`,
+            qos_appprio: `[HKEY_LOCAL_MACHINE\\SOFTWARE\\Policies\\Microsoft\\Windows\\QoS]
+"Application Priority"=dword:00000001
+`,
+            qos_nla: `[HKEY_LOCAL_MACHINE\\SYSTEM\\CurrentControlSet\\Services\\Tcpip\\QoS]
+"Do not use NLA"="1"
+`,
+            tcp_params: `[HKEY_LOCAL_MACHINE\\SYSTEM\\CurrentControlSet\\Services\\Tcpip\\Parameters]
+"TcpNoDelay"=dword:00000001
+"TcpAckFrequency"=dword:00000001
+"TCPDelAckTicks"=dword:00000000
+"TcpDelAckFrequency"=dword:00000001
+"SackOpts"=dword:00000000
+"Tcp1323Opts"=dword:00000000
+"EnableConnectionRateLimiting"=dword:00000000
+"TcpTimedWaitDelay"=dword:0000001e
+"MaxUserPort"=dword:0000fffe
+"GlobalMaxTcpWindowSize"=dword:0000ffff
+"TcpWindowSize"=dword:0000ffff
+"DefaultTTL"=dword:00000040
+"MaxFreeTcbs"=dword:00010000
+"MaxHashTableSize"=dword:00001000
+"DisableMediaSensing"=dword:00000001
+`,
+            tcp_priority: `[HKEY_LOCAL_MACHINE\\SYSTEM\\CurrentControlSet\\Services\\Tcpip\\ServiceProvider]
+"DnsPriority"=dword:00000006
+"LocalPriority"=dword:00000004
+"NetbtPriority"=dword:00000007
+"HostPriority"=dword:00000005
+`,
+            dns_cache: `[HKEY_LOCAL_MACHINE\\SOFTWARE\\Policies\\Microsoft\\Windows NT\\DNSClient]
+"EnableMulticast"=dword:00000000
+
+[HKEY_LOCAL_MACHINE\\SYSTEM\\CurrentControlSet\\Services\\Dnscache\\Parameters]
+"MaxCacheTtl"=dword:00015180
+"MaxNegativeCacheTtl"=dword:00000000
+
+[HKEY_LOCAL_MACHINE\\SYSTEM\\CurrentControlSet\\Services\\NetBT\\Parameters]
+"EnableLMHOSTS"=dword:00000000
+`,
+            nla_probe: `[HKEY_LOCAL_MACHINE\\SYSTEM\\CurrentControlSet\\Services\\NlaSvc\\Parameters\\Internet]
+"EnableActiveProbing"=dword:00000000
+"EnableUserActiveProbing"=dword:00000000
+"MaxActiveProbes"=dword:00000001
+
+[HKEY_LOCAL_MACHINE\\SYSTEM\\CurrentControlSet\\ControlSet001\\services\\NlaSvc\\Parameters\\Internet]
+"EnableActiveProbing"=dword:00000000
+"EnableUserActiveProbing"=dword:00000000
+"MaxActiveProbes"=dword:00000001
+
+[HKEY_LOCAL_MACHINE\\SOFTWARE\\Policies\\Microsoft\\Windows\\NetworkConnectivityStatusIndicator]
+"NoActiveProbe"=dword:00000001
+`,
+            kbresp: `[HKEY_CURRENT_USER\\Control Panel\\Accessibility\\Keyboard Response]
+"Flags"="59"
+"AutoRepeatDelay"="200"
+"AutoRepeatRate"="15"
+"DelayBeforeAcceptance"="0"
+"BounceTime"="0"
+`,
+            mmcss: `[HKEY_LOCAL_MACHINE\\SYSTEM\\CurrentControlSet\\Services\\MMCSS]
+"Start"=dword:00000002
+`,
+            gpu: `[HKEY_LOCAL_MACHINE\\SYSTEM\\CurrentControlSet\\Control\\GraphicsDrivers]
+"HwSchMode"=dword:00000002
+
+[HKEY_CURRENT_USER\\Software\\Microsoft\\DirectX\\UserGpuPreferences]
+"VRROptimizeEnable"=dword:00000000
+"SwapEffectUpgradeEnable"=dword:00000001
+`,
+            power_adv: `[HKEY_LOCAL_MACHINE\\SYSTEM\\CurrentControlSet\\Control\\Power]
+"PowerThrottlingOff"=dword:00000001
+"CsEnabled"=dword:00000000
+"PlatformAoAcOverride"=dword:00000000
+"CStatePolicy"=dword:00000000
+"HibernateEnabled"=dword:00000000
+"HibernateEnabledDefault"=dword:00000000
+
+[HKEY_LOCAL_MACHINE\\SYSTEM\\CurrentControlSet\\Control\\Session Manager\\Power]
+"CoalescingTimerInterval"=dword:00000000
+"HiberbootEnabled"=dword:00000000
+
+[HKEY_LOCAL_MACHINE\\SYSTEM\\CurrentControlSet\\Control\\Session Manager\\Throttle]
+"PerfEnablePackageIdle"=dword:00000000
+`,
+            usb: `[HKEY_LOCAL_MACHINE\\SYSTEM\\CurrentControlSet\\Services\\USB]
+"DisableSelectiveSuspend"=dword:00000001
+"EnhancedPowerManagementEnabled"=dword:00000000
+`,
+            gamedvr_ext: `[HKEY_LOCAL_MACHINE\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\GameDVR]
+"AppCaptureEnabled"=dword:00000000
+
+[HKEY_CURRENT_USER\\System\\GameConfigStore]
+"GameDVR_Enabled"=dword:00000000
+"GameDVR_FSEBehaviorMode"=dword:00000002
+"GameDVR_HonorUserFSEBehaviorMode"=dword:00000001
+"GameDVR_DXGIHonorFSEWindowsCompatible"=dword:00000000
+"GameDVR_EFSEFeatureFlags"=dword:00000000
+"GameDVR_DSEBehavior"=dword:00000000
+`,
+            desktop_ext: `[HKEY_LOCAL_MACHINE\\SYSTEM\\CurrentControlSet\\Control\\Desktop]
+"MenuShowDelay"="0"
+"ForegroundLockTimeout"=dword:00000000
+`,
+            privacy: `[HKEY_LOCAL_MACHINE\\SOFTWARE\\Policies\\Microsoft\\Windows\\AppPrivacy]
+"LetAppsRunInBackground"=dword:00000002
+
+[HKEY_LOCAL_MACHINE\\SOFTWARE\\Policies\\Microsoft\\Windows\\DataCollection]
+"AllowTelemetry"=dword:00000000
+`
+        };
+
+        function toggleSection(header) {
+            header.parentElement.classList.toggle('open');
+        }
+
+        function toggleGroup(group, checked) {
+            document.querySelectorAll(`.tweak-check[data-group="${group}"]`).forEach(cb => {
+                cb.checked = checked;
+            });
+            updateCount();
+        }
+
+        function selectAll(checked) {
+            document.querySelectorAll('.tweak-check').forEach(cb => cb.checked = checked);
+            document.querySelectorAll('[id^="check-all-"]').forEach(cb => cb.checked = checked);
+            updateCount();
+        }
+
+        function updateCount() {
+            const count = document.querySelectorAll('.tweak-check:checked').length;
+            document.getElementById('count').textContent = count;
+
+            ['mouse', 'network', 'priority', 'system', 'qos', 'powerplan'].forEach(group => {
+                const checks = document.querySelectorAll(`.tweak-check[data-group="${group}"]`);
+                const allChecked = checks.length > 0 && [...checks].every(c => c.checked);
+                const groupCb = document.getElementById(`check-all-${group}`);
+                if (groupCb) groupCb.checked = allChecked;
+            });
+        }
+
+        document.querySelectorAll('.tweak-check').forEach(cb => {
+            cb.addEventListener('change', updateCount);
+        });
+
+        // Click whole row
+        document.querySelectorAll('.tweak').forEach(row => {
+            row.addEventListener('click', (e) => {
+                if (e.target.closest('.checkbox')) return;
+                const input = row.querySelector('.tweak-check');
+                if (!input) return;
+                input.checked = !input.checked;
+                input.dispatchEvent(new Event('change', { bubbles: true }));
+            });
+        });
+
+        // ===== BAT PARTS (commands that .reg can't run) =====
+        const batParts = {
+            powerplan: `powercfg -duplicatescheme e9a42b02-d5df-448d-aa00-03f14749eb61 11111111-2222-3333-4444-555555555555
+powercfg -changename 11111111-2222-3333-4444-555555555555 "Stemas Avalon" "Stemas Avalon Low-Latency Gaming Plan"
+powercfg -setactive 11111111-2222-3333-4444-555555555555
+powercfg /h off
+`
+        };
+
+        function downloadText(filename, text) {
+            const blob = new Blob([text], { type: 'text/plain;charset=utf-8' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = filename;
+            document.body.appendChild(a);
+            a.click();
+            document.body.removeChild(a);
+            setTimeout(() => URL.revokeObjectURL(url), 1000);
+        }
+
+        function generateReg() {
+            const selected = [...document.querySelectorAll('.tweak-check:checked')];
+            if (selected.length === 0) {
+                alert('กรุณาเลือกอย่างน้อย 1 รายการ');
+                return;
+            }
+
+            const regSel = selected.filter(cb => regParts[cb.dataset.key]);
+            const batSel = selected.filter(cb => batParts[cb.dataset.key]);
+            const files = [];
+
+            if (regSel.length) {
+                let content = 'Windows Registry Editor Version 5.00\n\n';
+                content += '; =====================================================\n';
+                content += '; Fahpathan Tweaker - Generated Registry File\n';
+                content += '; Created: ' + new Date().toLocaleString('th-TH') + '\n';
+                content += '; =====================================================\n\n';
+                regSel.forEach(cb => { content += regParts[cb.dataset.key] + '\n'; });
+                downloadText('Fahpathan_Tweaks.reg', content);
+                files.push('Fahpathan_Tweaks.reg');
+            }
+
+            if (batSel.length) {
+                let bat = '@echo off\r\n';
+                bat += 'REM Stemas Avalon - Power Plan\r\n';
+                bat += 'net session >nul 2>&1\r\n';
+                bat += 'if %errorlevel% neq 0 (\r\n';
+                bat += '    echo Please run this file as Administrator.\r\n';
+                bat += '    pause\r\n';
+                bat += '    exit /b 1\r\n';
+                bat += ')\r\n\r\n';
+                batSel.forEach(cb => { bat += batParts[cb.dataset.key].replace(/\n/g, '\r\n') + '\r\n'; });
+                bat += 'echo Done.\r\npause\r\n';
+                setTimeout(() => downloadText('Stemas_Avalon_PowerPlan.bat', bat), regSel.length ? 500 : 0);
+                files.push('Stemas_Avalon_PowerPlan.bat');
+            }
+
+            document.getElementById('modal-files').textContent = files.join(' + ');
+            document.getElementById('modal-reg-step').style.display = regSel.length ? '' : 'none';
+            document.getElementById('modal-bat-step').style.display = batSel.length ? '' : 'none';
+            document.getElementById('modal').classList.add('show');
+        }
+
+        function closeModal() {
+            document.getElementById('modal').classList.remove('show');
+        }
+
+        document.getElementById('modal').addEventListener('click', (e) => {
+            if (e.target.id === 'modal') closeModal();
+        });
+
+        // Init
+        detectSpecs();
+        updateCount();
+        selectAll(true);
+    </script>
+</body>
+</html>
