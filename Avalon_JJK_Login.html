@@ -1276,6 +1276,16 @@
                         <div class="tweak-desc">Ultimate Performance clone · Set active · Hibernate off (สร้างไฟล์ .bat แยก)</div>
                     </label>
                 </div>
+                <div class="tweak">
+                    <div class="checkbox">
+                        <input type="checkbox" class="tweak-check" data-group="powerplan" data-key="powerplan_steyu">
+                        <span class="checkmark"></span>
+                    </div>
+                    <label>
+                        <div class="tweak-name">Steyu PerfectBoy Power Plan</div>
+                        <div class="tweak-desc">Ultimate Performance clone · Set active · Hibernate off (สร้างไฟล์ .bat แยก)</div>
+                    </label>
+                </div>
             </div>
         </div>
 
@@ -1794,6 +1804,12 @@
             powerplan: `powercfg -duplicatescheme e9a42b02-d5df-448d-aa00-03f14749eb61 11111111-2222-3333-4444-555555555555
 powercfg -changename 11111111-2222-3333-4444-555555555555 "Stemas Avalon" "Stemas Avalon Low-Latency Gaming Plan"
 powercfg -setactive 11111111-2222-3333-4444-555555555555
+powercfg /h off
+`,
+            // โคลน Ultimate Performance สำหรับ Steyu แยก GUID จาก Stemas Avalon
+            powerplan_steyu: `powercfg -duplicatescheme e9a42b02-d5df-448d-aa00-03f14749eb61 22222222-3333-4444-5555-666666666666
+powercfg -changename 22222222-3333-4444-5555-666666666666 "Steyu" "Steyu Low-Latency Gaming Plan"
+powercfg -setactive 22222222-3333-4444-5555-666666666666
 powercfg /h off
 `,
             // ตั้งค่า timer ของ BCD (ต้อง restart)
